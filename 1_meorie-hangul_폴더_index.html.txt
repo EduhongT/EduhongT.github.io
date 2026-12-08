@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>머리에 그리는® 한글 · 새 주소로 옮겼습니다</title>
+<meta name="description" content="한 장의 그림에서 여러 가지 방법으로 한글을 만나는 앱 — 홍선생미술">
+<link rel="canonical" href="https://meorie-hangul.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="홍선생미술">
+<meta property="og:title" content="머리에 그리는® 한글 - 홍선생미술">
+<meta property="og:description" content="한 장의 그림에서 여러 가지 방법으로 한글을 만나는 앱 — 홍선생미술">
+<meta property="og:url" content="https://meorie-hangul.pages.dev/">
+<noscript><meta http-equiv="refresh" content="0;url=https://meorie-hangul.pages.dev/"></noscript>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F6F7F2;color:#222;font:18px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:1.3em;margin:0 0 .4em} p{margin:.2em 0 1.2em;color:#555}
+a.go{display:inline-block;background:#2148C0;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700}
+</style>
+<script>
+/* 옛 주소 안내판: 이 기기에 남은 기록을 들고 새 주소로 갑니다. 새 주소가 바뀌면 아래 url만 고치세요. */
+(function(){
+  var APPS={"meorie-hangul": {"url": "https://meorie-hangul.pages.dev/", "keys": ["meorie-hangul.v1"]}, "meorie-playground": {"url": "https://meorie-playground.pages.dev/", "keys": ["hanjul.age"]}, "meorie-mind-art": {"url": "https://meorie-mind-art.pages.dev/", "keys": ["mg-stage"]}};
+  var seg=(location.pathname.split('/')[1]||'').toLowerCase(), a=APPS[seg];
+  if(!a) return;
+  document.querySelectorAll('a.go').forEach(function(el){ el.href=a.url; });
+  /* 카카오톡 안 화면이면, 기록이 남아 있는 휴대폰 기본 브라우저로 이 옛 주소를 다시 엽니다 */
+  if(/KAKAOTALK/i.test(navigator.userAgent)){
+    location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);
+    return;
+  }
+  var d={}, n=0;
+  try{ a.keys.forEach(function(k){ var v=localStorage.getItem(k); if(v!==null){ d[k]=v; n++; } }); }catch(e){}
+  try{ navigator.serviceWorker && navigator.serviceWorker.getRegistrations().then(function(rs){
+    rs.forEach(function(r){ if(r.scope.indexOf('/'+seg+'/')>0) r.unregister(); }); }); }catch(e){}
+  setTimeout(function(){
+    location.replace(a.url + location.search + (n ? '#meori-move='+encodeURIComponent(JSON.stringify(d)) : ''));
+  }, 150);
+})();
+</script>
+</head>
+<body>
+<main>
+<h1>머리에 그리는® 한글</h1>
+<p>새 주소로 옮겼습니다. 잠시 뒤 저절로 넘어갑니다.<br>기록(진도)도 함께 옮겨 갑니다.</p>
+<a class="go" href="https://meorie-hangul.pages.dev/">새 주소로 가기</a>
+</main>
+</body>
+</html>
