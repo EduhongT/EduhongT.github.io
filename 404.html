@@ -13,7 +13,7 @@ a.go{display:inline-block;background:#2148C0;color:#fff;text-decoration:none;pad
 <script>
 /* 옛 주소 안내판: 이 기기에 남은 기록을 들고 새 주소로 갑니다. 새 주소가 바뀌면 아래 url만 고치세요. */
 (function(){
-  var APPS={"meorie-hangul": {"url": "https://meorie-hangul.pages.dev/", "keys": ["meorie-hangul.v1"]}, "meorie-playground": {"url": "https://meorie-playground.pages.dev/", "keys": ["hanjul.age"]}, "meorie-mind-art": {"url": "https://meorie-mind-art.pages.dev/", "keys": ["mg-stage"]}};
+  var APPS={"meorie-hangul": {"url": "https://hangul.meoriart.com/", "keys": ["meorie-hangul.v1"]}, "meorie-playground": {"url": "https://play.meoriart.com/", "keys": ["hanjul.age"]}, "meorie-mind-art": {"url": "https://maeum.meoriart.com/", "keys": ["mg-stage"]}};
   var seg=(location.pathname.split('/')[1]||'').toLowerCase(), a=APPS[seg];
   if(!a) return;
   document.querySelectorAll('a.go').forEach(function(el){ el.href=a.url; });
